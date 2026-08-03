@@ -1,0 +1,21 @@
+flowchart LR
+    U[User Query] --> B[DocuBot]
+
+    subgraph Retrieval
+        B --> R[Retriever<br/>keyword scoring over doc chunks]
+        R --> D[(docs/ folder<br/>AUTH, API, DATABASE, SETUP)]
+    end
+
+    R --> S[Top-k Snippets]
+    S --> G[Gemini LLM<br/>answer_from_snippets]
+    G --> A[RAG Answer]
+
+    A --> Out[Output to User]
+
+    subgraph "Reliability Check (offline, not live path)"
+        E[evaluation.py]
+        E -->|runs sample queries| B
+        E -->|checks hit rate| R
+        E -->|checks groundedness| A
+        E --> T[Markdown Test Table<br/>Pass/Fail per query]
+    end

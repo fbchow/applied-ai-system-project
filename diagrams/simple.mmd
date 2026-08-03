@@ -1,0 +1,9 @@
+flowchart LR
+    Q[User Query] --> Ret[Retriever]
+    Ret --> Docs[(docs/ files)]
+    Ret --> Agent[Gemini Agent]
+    Agent --> Out[Answer to User]
+
+    Test[Tester: evaluation.py] --> Ret
+    Test --> Agent
+    Test --> Result[Pass/Fail Table<br/>for human review]
