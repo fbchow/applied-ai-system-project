@@ -19,8 +19,8 @@ from google import genai
 # You can swap this for a different Gemini model in the future.
 # GEMINI_MODEL_NAME = "gemma-3-27b-it"
 # GEMINI_MODEL_NAME = "gemini-3.5-flash"
-GEMINI_MODEL_NAME = "gemini-flash-latest"
- 
+# GEMINI_MODEL_NAME = "gemini-flash-latest"
+GEMINI_MODEL_NAME = "gemini-3.1-flash-lite" 
 
 
 class GeminiClient:

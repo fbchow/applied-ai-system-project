@@ -129,7 +129,7 @@ def evaluate_rag(bot, top_k=3):
     for query in SAMPLE_QUERIES:
         expected = expected_files_for_query(query)
         retrieved = bot.retrieve(query, top_k=top_k)
-        retrieved_files = [fname for _, _, _ in retrieved]
+        retrieved_files = [fname for _, fname, _ in retrieved]
 
         answer = bot.answer_rag(query, top_k=top_k)
 
